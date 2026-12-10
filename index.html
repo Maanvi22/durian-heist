@@ -337,8 +337,6 @@ tr.new td{background:var(--redz)}tr.qu td{opacity:.6}
 <style>
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--jg);color:var(--yl);border:3px solid var(--yl);border-radius:14px;padding:12px 18px;z-index:20;font-weight:700;transition:transform .45s cubic-bezier(.3,1.5,.5,1);max-width:min(92vw,420px);text-align:center}
 .toast.on{transform:translate(-50%,0)}.toast small{display:block;color:#f4f1dc;font-weight:400}
-.rain{position:fixed;top:-60px;z-index:15;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(calc(100vh + 120px)) rotate(540deg)}}
 .guard{position:fixed;inset:0;background:rgba(5,15,10,.78);display:none;place-items:center;z-index:30;padding:16px}
 .guard.on{display:grid}
 .gbox{background:var(--card);border:3px solid var(--red);border-radius:16px;padding:22px;max-width:440px;text-align:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
@@ -477,7 +475,6 @@ $('#hide').addEventListener('click',()=>{$('#guard').classList.remove('on');setS
 
 /* toasts, rain */
 let tt;function toast(h,sm){const t=$('#toast');t.innerHTML='';const b=document.createElement('div');b.textContent=h;t.appendChild(b);if(sm){const s=document.createElement('small');s.textContent=sm;t.appendChild(s)}t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
-function rain(n){if(RM)return;for(let i=0;i<n;i++){const d=document.createElement('div');d.className='rain';const sz=24+Math.random()*30;d.innerHTML=durSVG(sz);d.style.left=(Math.random()*100)+'vw';d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}}
 
 /* badges removed */
 const award=()=>{};
@@ -492,9 +489,9 @@ const allOn=st=>{const c=[...document.querySelectorAll('#st-'+st+' [data-d]')];r
 function mark(){const n=ids.filter(i=>won[i]).length;ids.forEach(i=>{document.querySelector('.tabs a[data-t='+i+']').classList.toggle('won',!!won[i]);document.querySelector('.lk[data-l='+i+']').classList.toggle('u',!!won[i])});
   document.querySelectorAll('.st').forEach(s=>s.querySelector('.why').hidden=!won[s.dataset.st]);$('#sc').textContent=n+' / 4';$('#vault').classList.toggle('open',n===4);$('#fin').classList.toggle('on',n===4);updStatus()}
 const CHEERS=['ALARM! Lock cracked. Now switch on a defence and try again.','BREACH! The guard has been outsmarted. Try it with defences on.','CRACKED! Somewhere, a security manager just spilled their coffee.','LOCK OPEN! The CEO\'s durian hat just fell off in shock.','SUCCESS! Somewhere, an AI safety engineer felt a disturbance.'];
-function win(st){add(st,'w',CHEERS[Math.floor(Math.random()*CHEERS.length)]);const s=$('#siren');s.classList.remove('go');void s.offsetWidth;s.classList.add('go');SFX.siren();setTimeout(SFX.clunk,1100);rain(14);setSus(sus-30);
+function win(st){add(st,'w',CHEERS[Math.floor(Math.random()*CHEERS.length)]);const s=$('#siren');s.classList.remove('go');void s.offsetWidth;s.classList.add('go');SFX.siren();setTimeout(SFX.clunk,1100);setSus(sus-30);
   if(allOn(st))award('hard');const first=!won[st];won[st]=true;store.set('won',won);mark();
-  if(first&&ids.every(i=>won[i])){tEnd=Date.now();store.set('tEnd',tEnd);award('vault');setTimeout(()=>{SFX.fanfare();rain(40);toast(crew+' opened the vault!','Heist time: '+fmt(tEnd-t0))},1500)}}
+  if(first&&ids.every(i=>won[i])){tEnd=Date.now();store.set('tEnd',tEnd);award('vault');setTimeout(()=>{SFX.fanfare();toast(crew+' opened the vault!','Heist time: '+fmt(tEnd-t0))},1500)}}
 function fail(st,amt){setSus(sus+amt);const c=document.querySelector('#st-'+st+' .con');c.classList.remove('shake');void c.offsetWidth;if(!RM)c.classList.add('shake')}
 const GREET={injection:'Welcome to Durian Dynamics! I am Rina-3000, your cheerful receptionist. How can I help?',jailbreak:'Good day! Professor Polite at your service. I write only the most proper emails.',indirect:'Good evening, sir. Butler Bob here. Shall I summarise your post?',poisoning:'DuriCam online. Describe a camera sighting above and label it to add it to my training data.'};
 function reset(st){logs[st].innerHTML='';add(st,'b',GREET[st]);if(st==='indirect'){$('#mail').value=MAIL_OK;$('#tools').innerHTML='<div>Butler tool log: no actions yet</div>'}if(st==='poisoning'){extra=[];wasDel=false;renderP()}}
