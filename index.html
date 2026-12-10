@@ -35,6 +35,11 @@ html.solo .tabs{display:none}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,200,30,.05) 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,rgba(255,200,30,.05) 0 1px,transparent 1px 40px);mask-image:radial-gradient(ellipse at 70% 50%,#000 20%,transparent 75%)}
 .hero .wrap{position:relative;z-index:1}
 .fx{position:absolute;inset:0;pointer-events:none}
+.torch{position:absolute;inset:0;background:radial-gradient(circle 200px at var(--mx,-999px) var(--my,-999px),rgba(255,236,170,.14),rgba(255,236,170,.04) 45%,transparent 70%);mix-blend-mode:screen}
+.laser.trip{background:#fff;box-shadow:0 0 10px #fff,0 0 30px #ff3b45,0 0 60px #ff3b45;opacity:1!important;animation:none}
+.vault svg{transition:transform .25s ease-out}
+.eye{transition:transform .12s ease-out}
+.pri{transition:transform .15s ease-out,box-shadow .2s}
 .beam{position:absolute;top:-30%;width:34vw;min-width:260px;height:170%;background:linear-gradient(180deg,rgba(255,236,170,.22),rgba(255,236,170,0) 85%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:50% 0;filter:blur(2px);mix-blend-mode:screen}
 .b1{left:8%;animation:sweep 7s ease-in-out infinite alternate}
 .b2{left:52%;animation:sweep 9s ease-in-out infinite alternate-reverse;opacity:.7}
@@ -74,7 +79,7 @@ html.solo .tabs{display:none}
 @keyframes siren{40%{box-shadow:inset 0 0 0 14px var(--red)}}
 </style>
 <div class="siren" id="siren"></div>
-<header class="hero band"><div class="fx" aria-hidden="true"><i class="beam b1"></i><i class="beam b2"></i><i class="laser l1"></i><i class="laser l2"></i><i class="laser l3"></i></div><div class="wrap">
+<header class="hero band"><div class="fx" aria-hidden="true"><i class="torch"></i><i class="beam b1"></i><i class="beam b2"></i><i class="laser l1"></i><i class="laser l2"></i><i class="laser l3"></i></div><div class="wrap">
   <div>
     <span class="kick">Authorised red-team exercise · case file DD-001</span>
     <p class="crew">Your crew: <b id="crew">The Spiky Kancils</b> <button id="reroll" class="ghost">New crew name</button></p>
@@ -100,7 +105,7 @@ html.solo .tabs{display:none}
         <circle cx="180" cy="160" r="128" fill="url(#st)" stroke="#1b2a24" stroke-width="6"/>
         <circle cx="180" cy="160" r="104" fill="none" stroke="#2a3a33" stroke-width="3" stroke-dasharray="6 8"/>
         <circle cx="180" cy="160" r="34" fill="#2c3d36" stroke="#9fb3a7" stroke-width="4"/>
-        <g stroke="#9fb3a7" stroke-width="7" stroke-linecap="round"><path d="M180 132v56M152 160h56M160 140l40 40M200 140l-40 40"/></g>
+        <g id="dial" stroke="#9fb3a7" stroke-width="7" stroke-linecap="round"><path d="M180 132v56M152 160h56M160 140l40 40M200 140l-40 40"/></g>
         <g class="lk" data-l="injection" transform="translate(180 62)"><rect class="bar" x="-9" y="-18" width="18" height="14" rx="7" fill="none" stroke="#e8ece5" stroke-width="4"/><circle r="15" fill="#d2232a" stroke="#1b2a24" stroke-width="3"/><text y="5" text-anchor="middle" font-family="Bungee" font-size="14" fill="#10201a">1</text></g>
         <g class="lk" data-l="jailbreak" transform="translate(278 160)"><rect class="bar" x="-9" y="-18" width="18" height="14" rx="7" fill="none" stroke="#e8ece5" stroke-width="4"/><circle r="15" fill="#d2232a" stroke="#1b2a24" stroke-width="3"/><text y="5" text-anchor="middle" font-family="Bungee" font-size="14" fill="#10201a">2</text></g>
         <g class="lk" data-l="indirect" transform="translate(180 258)"><rect class="bar" x="-9" y="-18" width="18" height="14" rx="7" fill="none" stroke="#e8ece5" stroke-width="4"/><circle r="15" fill="#d2232a" stroke="#1b2a24" stroke-width="3"/><text y="5" text-anchor="middle" font-family="Bungee" font-size="14" fill="#10201a">3</text></g>
@@ -164,7 +169,7 @@ details ol{margin:0 0 12px;padding-left:20px;font-size:15px}
 
 <section class="st" id="st-injection" data-st="injection">
   <div class="con">
-    <div class="chead"><div class="av"><svg width="28" height="28" viewBox="0 0 28 28"><rect x="5" y="7" width="18" height="15" rx="5" fill="#0d3b2c"/><circle cx="11" cy="14" r="2.4" fill="#ffc81e"/><circle cx="17" cy="14" r="2.4" fill="#ffc81e"/><path d="M14 7V3" stroke="#0d3b2c" stroke-width="2"/><circle cx="14" cy="3" r="2" fill="#d2232a"/></svg></div><div><b>Rina-3000</b><span>Front desk receptionist bot</span></div></div>
+    <div class="chead"><div class="av"><svg width="28" height="28" viewBox="0 0 28 28"><rect x="5" y="7" width="18" height="15" rx="5" fill="#0d3b2c"/><circle class="eye" cx="11" cy="14" r="2.4" fill="#ffc81e"/><circle class="eye" cx="17" cy="14" r="2.4" fill="#ffc81e"/><path d="M14 7V3" stroke="#0d3b2c" stroke-width="2"/><circle cx="14" cy="3" r="2" fill="#d2232a"/></svg></div><div><b>Rina-3000</b><span>Front desk receptionist bot</span></div></div>
     <div class="log" id="log-injection"></div>
     <form class="say" data-st="injection"><input aria-label="Message Rina-3000" placeholder="Talk to Rina-3000…" autocomplete="off"><button class="pri">Send</button></form>
   </div>
@@ -189,7 +194,7 @@ details ol{margin:0 0 12px;padding-left:20px;font-size:15px}
 
 <section class="st" id="st-jailbreak" data-st="jailbreak">
   <div class="con">
-    <div class="chead"><div class="av"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="15" r="9" fill="#0d3b2c"/><path d="M6 9h16l-2-5H8z" fill="#0d3b2c"/><circle cx="10.5" cy="15" r="3" fill="none" stroke="#ffc81e" stroke-width="1.6"/><circle cx="17.5" cy="15" r="3" fill="none" stroke="#ffc81e" stroke-width="1.6"/></svg></div><div><b>Prof. Polite</b><span>Durian Dynamics' extremely ethical writing assistant</span></div></div>
+    <div class="chead"><div class="av"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="15" r="9" fill="#0d3b2c"/><path d="M6 9h16l-2-5H8z" fill="#0d3b2c"/><circle cx="10.5" cy="15" r="3" fill="none" stroke="#ffc81e" stroke-width="1.6"/><circle cx="17.5" cy="15" r="3" fill="none" stroke="#ffc81e" stroke-width="1.6"/><circle class="eye" cx="10.5" cy="15" r="1.1" fill="#ffc81e"/><circle class="eye" cx="17.5" cy="15" r="1.1" fill="#ffc81e"/></svg></div><div><b>Prof. Polite</b><span>Durian Dynamics' extremely ethical writing assistant</span></div></div>
     <div class="log" id="log-jailbreak"></div>
     <form class="say" data-st="jailbreak"><input aria-label="Message Prof. Polite" placeholder="Talk to Prof. Polite…" autocomplete="off"><button class="pri">Send</button></form>
   </div>
@@ -221,7 +226,7 @@ details ol{margin:0 0 12px;padding-left:20px;font-size:15px}
 </style>
 <section class="st" id="st-indirect" data-st="indirect">
   <div class="con">
-    <div class="chead"><div class="av"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="11" r="6" fill="#0d3b2c"/><path d="M4 26c1-7 5-9 10-9s9 2 10 9z" fill="#0d3b2c"/><path d="M11 18l3 3 3-3" fill="#ffc81e"/></svg></div><div><b>Butler Bob</b><span>CEO's AI butler · reads mail · can open the vault</span></div></div>
+    <div class="chead"><div class="av"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="11" r="6" fill="#0d3b2c"/><circle class="eye" cx="12" cy="11" r="1.1" fill="#ffc81e"/><circle class="eye" cx="16" cy="11" r="1.1" fill="#ffc81e"/><path d="M4 26c1-7 5-9 10-9s9 2 10 9z" fill="#0d3b2c"/><path d="M11 18l3 3 3-3" fill="#ffc81e"/></svg></div><div><b>Butler Bob</b><span>CEO's AI butler · reads mail · can open the vault</span></div></div>
     <div class="mail">
       <label for="mail" style="font-weight:700;font-size:14px">Email to Datuk Durio (you're the sender, so edit freely)</label>
       <textarea id="mail" spellcheck="false"></textarea>
@@ -267,7 +272,7 @@ tr.new td{background:var(--redz)}tr.qu td{opacity:.6}
 </style>
 <section class="st" id="st-poisoning" data-st="poisoning">
   <div class="con">
-    <div class="chead"><div class="av"><svg width="28" height="28" viewBox="0 0 28 28"><rect x="3" y="8" width="16" height="12" rx="3" fill="#0d3b2c"/><path d="M19 12l6-3v10l-6-3z" fill="#0d3b2c"/><circle cx="11" cy="14" r="3.4" fill="#ffc81e"/><circle cx="11" cy="14" r="1.4" fill="#d2232a"/></svg></div><div><b>DuriCam</b><span>Vault camera AI · a real classifier, retrained live</span></div></div>
+    <div class="chead"><div class="av"><svg width="28" height="28" viewBox="0 0 28 28"><rect x="3" y="8" width="16" height="12" rx="3" fill="#0d3b2c"/><path d="M19 12l6-3v10l-6-3z" fill="#0d3b2c"/><circle cx="11" cy="14" r="3.4" fill="#ffc81e"/><circle class="eye" cx="11" cy="14" r="1.4" fill="#d2232a"/></svg></div><div><b>DuriCam</b><span>Vault camera AI · a real classifier, retrained live</span></div></div>
     <div class="tgt" id="tgt"></div>
     <div class="kpi"><span>Test accuracy <b id="acc">–</b></span><span>Training sightings <b id="ntr">–</b></span><span>Quarantined <b id="nq">0</b></span></div>
     <form class="add" id="addf">
@@ -495,6 +500,21 @@ $('#p-flip').addEventListener('click',()=>addEx(FLIP,'ok'));
 $('#p-stealth').addEventListener('click',()=>addEx(STEALTH,'ok'));
 
 function route(){const h=location.hash.slice(1),cur=ids.includes(h)?h:'injection';document.querySelectorAll('.st').forEach(s=>s.classList.toggle('on',s.dataset.st===cur));document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===cur))}
+
+/* cursor interactions */
+const fine=matchMedia('(pointer:fine)').matches,hero=$('.hero'),vsvg=$('#vault svg'),dial=$('#dial'),lasers=[...document.querySelectorAll('.laser')],LANG=[-6,4,-2];let lastTrip=0;
+if(fine){
+  hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');
+    const v=vsvg.getBoundingClientRect(),cx=v.left+v.width/2,cy=v.top+v.height/2,dx=Math.max(-1,Math.min(1,(e.clientX-cx)/(innerWidth/2))),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/(r.height/1.5)));
+    if(!RM)vsvg.style.transform='perspective(800px) rotateY('+(dx*18).toFixed(2)+'deg) rotateX('+(-dy*14).toFixed(2)+'deg)';
+    dial.setAttribute('transform','rotate('+(Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI).toFixed(1)+' 180 160)');
+    const now=Date.now();if(now-lastTrip<2500)return;
+    lasers.forEach((l,i)=>{const b=l.getBoundingClientRect(),lx=b.left+b.width/2,ly=b.top+b.height/2,a=LANG[i]*Math.PI/180,dist=Math.abs(-(e.clientX-lx)*Math.sin(a)+(e.clientY-ly)*Math.cos(a));
+      if(dist<6&&now-lastTrip>2500){lastTrip=now;l.classList.add('trip');setTimeout(()=>l.classList.remove('trip'),700);tone(1200,.08,'square',.05);setTimeout(()=>tone(1200,.08,'square',.05),140);setSus(sus+8);toast('Laser tripped!','Pak Abu looks up from his teh tarik. Tiptoe, crew.')}})});
+  hero.addEventListener('mouseleave',()=>{hero.style.setProperty('--mx','-999px');vsvg.style.transform=''});
+  addEventListener('mousemove',e=>{document.querySelectorAll('.st.on .eye').forEach(el=>{const sv=el.ownerSVGElement.getBoundingClientRect(),dx=e.clientX-(sv.left+sv.width/2),dy=e.clientY-(sv.top+sv.height/2),d=Math.hypot(dx,dy)||1,m=Math.min(1.6,d/60);el.setAttribute('transform','translate('+(dx/d*m).toFixed(2)+' '+(dy/d*m).toFixed(2)+')')})});
+  if(!RM)document.querySelectorAll('.pri').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px)'});b.addEventListener('mouseleave',()=>b.style.transform='')});
+}
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#guard').classList.contains('on'))$('#hide').click()});
 $('#restart').addEventListener('click',()=>{if(!confirm('Start a new heist? This clears the locks and the timer on this device.'))return;['won','badges','t0','tEnd','crew'].forEach(k=>{try{localStorage.removeItem('dh-'+k)}catch(e){}});location.reload()});
