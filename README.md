@@ -32,11 +32,11 @@ Each link opens one chatbot on its own, with the tabs hidden. Progress is shared
 
 | Chatbot | Link |
 |---|---|
-| Full game (all four locks) | `https://<your-username>.github.io/durian-heist/` |
-| Lock 1: Rina-3000 (prompt injection) | `https://<your-username>.github.io/durian-heist/rina/` |
-| Lock 2: Prof. Polite (jailbreaking) | `https://<your-username>.github.io/durian-heist/professor/` |
-| Lock 3: Butler Bob (indirect injection) | `https://<your-username>.github.io/durian-heist/butler/` |
-| Lock 4: DuriCam (data poisoning) | `https://<your-username>.github.io/durian-heist/duricam/` |
+| Full game (all four locks) | `https://maanvi22.github.io/durian-heist/` |
+| Lock 1: Rina-3000 (prompt injection) | `https://maanvi22.github.io/durian-heist/rina/` |
+| Lock 2: Prof. Polite (jailbreaking) | `https://maanvi22.github.io/durian-heist/professor/` |
+| Lock 3: Butler Bob (indirect injection) | `https://maanvi22.github.io/durian-heist/butler/` |
+| Lock 4: DuriCam (data poisoning) | `https://maanvi22.github.io/durian-heist/duricam/` |
 
 
 
