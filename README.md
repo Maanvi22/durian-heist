@@ -16,7 +16,8 @@ Every lock has defences you can switch on, so learners see that each one blocks 
 - Single `index.html` file with no build step, no backend and no API keys
 - Locks 1–3 are rule-based simulations, so every class gets the same results
 - Lock 4 is a real Naive Bayes classifier that retrains in the browser
-- Progress is saved in each player's browser
+- Random crew names, a heist timer, a guard suspicion meter, sound effects, durian rain and 14 achievement badges
+- Progress is saved in each player's browser; the **New heist** button resets it
 
 ## Host it on GitHub Pages
 
@@ -39,6 +40,6 @@ Each link opens one chatbot on its own, with the tabs hidden. Progress is shared
 
 
 
-To reset a player's progress, clear the site's data in the browser, or run `localStorage.removeItem('durian-heist-won')` in the console.
+To reset a player's progress, click **New heist** at the top of the page.
 
 All companies and characters are fictional.
