@@ -11,7 +11,7 @@ Durian Dynamics Inc. guards the Golden Durian with four AI systems. Learners pla
 | 3 | Butler Bob, email agent with tools | Indirect prompt injection | LLM01, LLM06 |
 | 4 | DuriCam, camera classifier | Data poisoning | LLM04 |
 
-Every lock has defences you can switch on, so learners see that each one blocks the easy attack while a smarter attack still gets through.
+Every lock has defenses you can switch on, so learners see that each one blocks the easy attack while a smarter attack still gets through.
 
 - Single `index.html` file with no build step, no backend and no API keys
 - Locks 1–3 are rule-based simulations, so every class gets the same results
