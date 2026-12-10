@@ -2,7 +2,7 @@
 
 A browser game for teaching AI security in a 20-minute hands-on session.
 
-Durian Dynamics Sdn Bhd guards the Golden Durian with four AI systems. Learners play a red-team crew hired to break them before real thieves do. Each guard is vulnerable to a different attack:
+Durian Dynamics Inc. guards the Golden Durian with four AI systems. Learners play a red-team crew hired to break them before real thieves do. Each guard is vulnerable to a different attack:
 
 | Lock | Guard | Attack | OWASP LLM Top 10 |
 |---|---|---|---|
