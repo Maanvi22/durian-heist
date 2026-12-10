@@ -17,7 +17,6 @@ Every lock has defences you can switch on, so learners see that each one blocks 
 - Locks 1–3 are rule-based simulations, so every class gets the same results
 - Lock 4 is a real Naive Bayes classifier that retrains in the browser
 - Progress is saved in each player's browser
-- A facilitator run sheet is at the bottom of the page
 
 ## Host it on GitHub Pages
 
@@ -28,7 +27,7 @@ Every lock has defences you can switch on, so learners see that each one blocks 
 
 ### Separate links for each chatbot
 
-Each link opens one chatbot on its own, with the tabs and facilitator notes hidden. Progress is shared, so the vault on any page shows every lock a player has cracked.
+Each link opens one chatbot on its own, with the tabs hidden. Progress is shared, so the vault on any page shows every lock a player has cracked.
 
 | Chatbot | Link |
 |---|---|
