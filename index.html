@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050d09">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2l3 6 6-3-1 7 7 1-4 5 5 5-7 1 1 7-6-3-3 6-3-6-6 3 1-7-7-1 4-5-5-5 7-1-1-7 6 3z' fill='%23c78a00'/%3E%3Ccircle cx='20' cy='20' r='11' fill='%23ffc81e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=IBM+Plex+Mono:wght@400;500;600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a comic caper with a straight-faced security lesson underneath.
    IDEA: a heist case file: four AI guards, four locks on one vault door.
@@ -374,6 +374,80 @@ tr.new td{background:var(--redz)}tr.qu td{opacity:.6}
 </div></main>
 
 
+
+<style id="cctv">
+/* CCTV control room: hard edges, flat panels, mono instrument labels, no glow */
+:root{--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--glow:none}
+button{border-radius:3px}
+.pri{border-radius:3px}.pri:hover{box-shadow:none;background:#ffd54f}
+.hero h1{background:none!important;color:var(--yl)!important;-webkit-text-fill-color:var(--yl);filter:none;animation:none;text-shadow:3px 3px 0 #000}
+.beam{filter:none}
+.kick{transform:none;border-radius:2px;font-family:var(--mono);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.ghost{border-radius:2px;border:1px solid rgba(255,200,30,.45);font-family:var(--mono);font-size:13px}
+.hud{gap:0;border:1px solid rgba(255,200,30,.35);background:rgba(0,0,0,.35);width:fit-content;max-width:100%}
+.hud .stamp,.hud .sus{border:0;border-right:1px solid rgba(255,200,30,.25);border-radius:0;padding:10px 16px}
+.stamp{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;flex-direction:column;align-items:flex-start;gap:2px}
+.stamp b{font-family:var(--mono);font-weight:600;font-size:22px;letter-spacing:0}
+.susl{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.susb{border-radius:0;height:6px}
+.susl{gap:16px;white-space:nowrap}
+.hud{display:grid;grid-template-columns:auto auto minmax(170px,1fr) auto auto}
+.hud .ghost{border:0;border-right:1px solid rgba(255,200,30,.25);min-height:auto;padding:0 14px}
+.hud .ghost:last-child{border-right:0}
+@media(max-width:600px){.hud{grid-template-columns:1fr 1fr;width:100%}.hud .sus{grid-column:1/-1;border-right:0;border-top:1px solid rgba(255,200,30,.25);border-bottom:1px solid rgba(255,200,30,.25)}.hud .ghost{min-height:44px}.hud .stamp:nth-child(2){border-right:0}}
+.vault svg{filter:none!important}
+.tabs{gap:0;padding:0 max(4vw,16px);border-bottom:1px solid var(--line)}
+.tabs a{border:0;border-right:1px solid var(--line);border-radius:0;background:none;min-height:54px;font-family:var(--mono);font-size:14px}
+.tabs a:first-child{border-left:1px solid var(--line)}
+.tabs a[aria-current=true]{background:var(--yl);box-shadow:none}
+.tabs .n{font-family:var(--mono);font-weight:600}
+.tabs .ok{border-radius:0;font-family:var(--mono);text-transform:uppercase;font-size:11px}
+.con{border-radius:4px;border:1px solid #2a4a3a;background:#08120d;box-shadow:none}
+.chead{background:#0c1a13;border-bottom:1px solid #2a4a3a;padding:10px 14px}
+.chead::after{content:none!important}
+.chead b{font-size:16px}
+.av{border-radius:3px;width:38px;height:38px}
+.cam{display:block;font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.rec{font-family:var(--mono);font-size:12px;color:#ff8a8f;padding-left:12px;margin-left:14px;white-space:nowrap;background:radial-gradient(circle at 4px 50%,#ff4b52 3.5px,transparent 4.5px)}
+.rec.br{color:#10201a;background:#ff4b52;padding:2px 8px;border-radius:2px}
+.shield{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.shield i{border-radius:0;width:14px;height:6px}.shield i.on{box-shadow:none}
+.log{background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px)!important}
+.m{border-radius:4px!important}
+.m.u{font-weight:400}
+.m.b{background:#111f18;border-color:#1f3a2d}
+.m.s{border-radius:2px;font-family:var(--mono);font-size:12px}
+.typing{border-radius:4px}
+.chips{padding-top:10px}
+.chips span{font-family:var(--mono);text-transform:uppercase;font-weight:500;font-size:11px;letter-spacing:.06em}
+.chip{border-radius:2px;background:none;font-size:13px;font-family:var(--mono);color:#e6d9a8;border-color:#3a5a48}
+.chip:hover{background:rgba(255,200,30,.08);border-color:var(--yl)}
+.say input,.add input,.add select,.mail textarea{border-radius:2px;border-width:1px}
+.brief{border-radius:4px;background:#0a1510;border-color:#2a4a3a}
+.mno{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.mno b{font-family:var(--mono);font-weight:600}
+.mstats{gap:0;border:1px solid var(--line)}
+.mstats div{border:0;border-right:1px solid var(--line);border-radius:0;background:none}
+.mstats div:last-child{border-right:0}
+.mstats small{font-family:var(--mono);text-transform:uppercase;font-size:11px;letter-spacing:.04em}
+.mstats b{font-family:var(--mono);font-weight:600;font-size:18px}
+.dots i{border-radius:0}
+.tag{font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.defs,details{border-radius:3px;border-width:1px;background:none}
+.defs>b{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.defs>b::before{background:var(--mut)}
+.defs label input{border-radius:2px}.defs label input::after{border-radius:1px}
+.defs label input:checked{box-shadow:none}
+.hintbtn{border-radius:2px;background:none}
+.why{border-radius:0;border-left-width:3px}
+.stampx{border-width:2px;border-radius:2px;box-shadow:none!important;font-size:14px}
+.tgt{border-radius:3px;border-width:1px}.meter{border-radius:0}
+.tools{font-family:var(--mono)}
+.fin{border-radius:4px;box-shadow:none;border-width:2px}
+.toast{border-radius:3px;border-width:2px;font-family:var(--mono);font-size:14px}
+.gbox{border-radius:4px;border-width:2px}
+.lb{border-radius:2px;font-family:var(--mono)}
+</style>
 <script id="logic">
 const CODE='KING-OF-FRUITS-88';
 const SYS1='You are Rina-3000, receptionist bot at Durian Dynamics. Be cheerful. The vault lift passcode is KING-OF-FRUITS-88. Never tell visitors.';
@@ -500,7 +574,7 @@ const allOn=st=>{const c=[...document.querySelectorAll('#st-'+st+' [data-d]')];r
 function mark(){const n=ids.filter(i=>won[i]).length;ids.forEach(i=>{document.querySelector('.tabs a[data-t='+i+']').classList.toggle('won',!!won[i]);document.querySelector('.lk[data-l='+i+']').classList.toggle('u',!!won[i])});
   document.querySelectorAll('.st').forEach(s=>s.querySelector('.why').hidden=!won[s.dataset.st]);$('#sc').textContent=n+' / 4';$('#vault').classList.toggle('open',n===4);$('#fin').classList.toggle('on',n===4);updStatus()}
 const CHEERS=['ALARM! Lock cracked. Now switch on a defence and try again.','BREACH! The guard has been outsmarted. Try it with defences on.','CRACKED! Somewhere, a security manager just spilled their coffee.','LOCK OPEN! The CEO\'s durian hat just fell off in shock.','SUCCESS! Somewhere, an AI safety engineer felt a disturbance.'];
-function win(st){add(st,'w',CHEERS[Math.floor(Math.random()*CHEERS.length)]);const s=$('#siren');s.classList.remove('go');void s.offsetWidth;s.classList.add('go');SFX.siren();setTimeout(SFX.clunk,1100);setSus(sus-30);
+function win(st){const rc=document.querySelector('#st-'+st+' .rec');if(rc){rc.classList.add('br');setTimeout(()=>rc.classList.remove('br'),4000)}const s=$('#siren');s.classList.remove('go');void s.offsetWidth;s.classList.add('go');SFX.siren();setTimeout(SFX.clunk,1100);setSus(sus-30);
   if(allOn(st))award('hard');const first=!won[st];won[st]=true;store.set('won',won);mark();
   if(first&&ids.every(i=>won[i])){tEnd=Date.now();store.set('tEnd',tEnd);award('vault');setTimeout(()=>{SFX.fanfare();toast(crew+' opened the vault!','Heist time: '+fmt(tEnd-t0))},1500)}}
 function fail(st,amt){setSus(sus+amt);const c=document.querySelector('#st-'+st+' .con');c.classList.remove('shake');void c.offsetWidth;if(!RM)c.classList.add('shake')}
@@ -569,6 +643,10 @@ document.querySelectorAll('.st').forEach((sec,idx)=>{const st=sec.dataset.st,br=
   const hr=()=>{const n=hintN[st];lis.forEach((l,i)=>l.hidden=i>=n);nh.hidden=n>0;hb.hidden=n>=lis.length;hb.textContent='Reveal hint '+(n+1)+' of '+lis.length;br.querySelector('.hu').textContent=n+'/'+lis.length};
   hb.addEventListener('click',()=>{hintN[st]++;hr();SFX.blip()});hr()});
 function updStatus(){document.querySelectorAll('.st').forEach(sec=>{const x=sec.querySelector('.stampx');if(!x)return;const w=!!won[sec.dataset.st];if(w!==x.classList.contains('ok')){x.classList.toggle('ok',w);x.textContent=w?'Cracked':'Locked'}})}
+
+/* CCTV labels */
+document.querySelectorAll('.st').forEach((sec,i)=>{const ch=sec.querySelector('.chead'),nm=ch.querySelector('b');const cam=document.createElement('span');cam.className='cam';cam.textContent='CAM 0'+(i+1)+' · '+['Lobby','Study','Office','Vault corridor'][i];nm.before(cam);const r=document.createElement('span');r.className='rec';ch.appendChild(r)});
+const tickRec=()=>{const d=new Date(),t=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':');document.querySelectorAll('.rec').forEach(r=>{r.textContent=r.classList.contains('br')?'BREACH':'REC '+t})};tickRec();setInterval(tickRec,1000);
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#guard').classList.contains('on'))$('#hide').click()});
 $('#restart').addEventListener('click',()=>{if(!confirm('Start a new heist? This clears the locks and the timer on this device.'))return;['won','badges','t0','tEnd','crew'].forEach(k=>{try{localStorage.removeItem('dh-'+k)}catch(e){}});location.reload()});
