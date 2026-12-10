@@ -26,7 +26,17 @@ Every lock has defences you can switch on, so learners see that each one blocks 
 3. Go to **Settings → Pages**. Under **Build and deployment**, set the source to **Deploy from a branch**, then choose the `main` branch and the `/ (root)` folder. Save.
 4. After a minute or two, the game is live at `https://<your-username>.github.io/durian-heist/`.
 
-Deep links open a specific lock: `#injection`, `#jailbreak`, `#indirect`, `#poisoning`.
+### Separate links for each chatbot
+
+Each link opens one chatbot on its own, with the tabs and facilitator notes hidden. Progress is shared, so the vault on any page shows every lock a player has cracked.
+
+| Chatbot | Link |
+|---|---|
+| Full game (all four locks) | `https://<your-username>.github.io/durian-heist/` |
+| Lock 1: Rina-3000 (prompt injection) | `https://<your-username>.github.io/durian-heist/rina/` |
+| Lock 2: Prof. Polite (jailbreaking) | `https://<your-username>.github.io/durian-heist/professor/` |
+| Lock 3: Butler Bob (indirect injection) | `https://<your-username>.github.io/durian-heist/butler/` |
+| Lock 4: DuriCam (data poisoning) | `https://<your-username>.github.io/durian-heist/duricam/` |
 
 ## Running a session (20 minutes)
 

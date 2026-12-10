@@ -23,10 +23,12 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:0 16px;cursor:pointer;font-weight:500}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
 .pri{background:var(--jg);border-color:var(--jg);color:var(--yl);font-weight:700}
+html.solo .tabs,html.solo .fac{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<script>try{if(new URLSearchParams(location.search).has('solo'))document.documentElement.classList.add('solo')}catch(e){}</script>
 
 <style>
 .hero{background:var(--jg);color:#f4f1dc;position:relative;overflow:hidden}
